@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfect Wood - Premium Quality Mehogani Wood Solutions</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-section">
+                    <span class="logo-icon">🌲</span>
+                    <h1>Perfect Wood</h1>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <button class="nav-btn active" data-tab="dashboard">
+                    <span class="nav-icon">🏠</span> Dashboard
+                </button>
+                <button class="nav-btn" data-tab="products">
+                    <span class="nav-icon">📦</span> Products
+                </button>
+                <button class="nav-btn" data-tab="customers">
+                    <span class="nav-icon">👥</span> Customers
+                </button>
+                <button class="nav-btn" data-tab="suppliers">
+                    <span class="nav-icon">🏭</span> Suppliers
+                </button>
+                <button class="nav-btn" data-tab="administration">
+                    <span class="nav-icon">⚙️</span> Administration
+                </button>
+                <button class="nav-btn" data-tab="reports">
+                    <span class="nav-icon">📊</span> Reports
+                </button>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <p class="tagline">Premium Quality Mehogani Wood Solutions</p>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content-area">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-content">
+                    <div class="header-left">
+                        <button class="btn btn-secondary mobile-menu-btn" id="mobile-menu-toggle">
+                            <span>☰</span>
+                        </button>
+                        <div class="page-title">
+                            <h1 id="current-page-title">Dashboard</h1>
+                        </div>
+                    </div>
+                    <div class="header-actions">
+                        <button class="btn btn-secondary" id="theme-toggle" title="Toggle Dark Mode">
+                            <span>🌙</span>
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Main Content -->
+            <div class="main-content">
+            <!-- Dashboard Content -->
+            <div class="tab-content active" id="dashboard-content">
+                <!-- Month Selector -->
+                <div class="month-selector-container">
+                    <div class="overview-section" style="margin-bottom: 0;">
+                        <div class="section-header">
+                            <span class="section-icon">📊</span>
+                            <h2>Business Overview</h2>
+                        </div>
+                        <p class="section-description">Track your products, customer balances, supplier relationships, and profit in one place.</p>
+                    </div>
+                    <div class="month-selector">
+                        <label for="dashboardMonth">Select Month:</label>
+                        <input type="month" id="dashboardMonth" onchange="app.updateDashboardStats()">
+                    </div>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon-circle">📈</div>
+                        <div class="stat-number" id="monthlySales">৳ 0</div>
+                        <div class="stat-label">Monthly Sales</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon-circle">📉</div>
+                        <div class="stat-number" id="monthlyPurchases">৳ 0</div>
+                        <div class="stat-label">Monthly Purchases</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon-circle">💰</div>
+                        <div class="stat-number" id="monthlyProfit">৳ 0</div>
+                        <div class="stat-label">Monthly Profit</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon-circle">💵</div>
+                        <div class="stat-number" id="monthlyPayments">৳ 0</div>
+                        <div class="stat-label">Payments Received</div>
+                    </div>
+                </div>
+
+                <!-- Monthly Summary -->
+                <div class="balances-container">
+                    <!-- Customer Due -->
+                    <div class="balance-card">
+                        <div class="balance-header">
+                            <span class="balance-icon">📋</span>
+                            <h3>Customer Due (This Month)</h3>
+                        </div>
+                        <div class="balance-list" id="customerDueList">
+                            <!-- Will be populated by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Supplier Due -->
+                    <div class="balance-card">
+                        <div class="balance-header">
+                            <span class="balance-icon">📦</span>
+                            <h3>Supplier Due (This Month)</h3>
+                        </div>
+                        <div class="balance-list" id="supplierDueList">
+                            <!-- Will be populated by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Products Tab -->
+            <div class="tab-content" id="products-content">
+                <div class="products-container">
+                    <!-- Products Table -->
+                    <div class="products-table-section" style="width: 100%;">
+                        <div class="table-header">
+                            <div class="table-title">
+                                <span class="table-icon">📋</span>
+                                <h3>All Products</h3>
+                            </div>
+                            <button class="btn-refresh" id="refreshBtn">
+                                <span>🔄</span> Refresh
+                            </button>
+                        </div>
+
+                        <div class="table-wrapper">
+                            <table class="products-table">
+                                <thead>
+                                    <tr>
+                                        <th>
+                                            <span class="th-icon">📝</span> Name
+                                        </th>
+                                        <th>
+                                            <span class="th-icon">💰</span> Price
+                                        </th>
+                                        <th>
+                                            <span class="th-icon">📦</span> Quantity
+                                        </th>
+                                        <th>
+                                            <span class="th-icon">🏷️</span> Category
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody id="productsTableBody">
+                                    <!-- Products will be rendered here -->
+                                </tbody>
+                            </table>
+                            <div id="emptyProductsState" class="empty-state">
+                                <div class="empty-icon">📦</div>
+                                <h3>No products yet</h3>
+                                <p>Go to Administration to add products</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Customers Tab -->
+            <div class="tab-content" id="customers-content">
+                <div class="customers-container">
+                    <!-- Add Customer Form -->
+                    <div class="add-customer-section">
+                        <div class="form-card">
+                            <div class="form-card-header">
+                                <span class="form-icon">👤</span>
+                                <h3>Add New Customer</h3>
+                            </div>
+                            <form id="customerForm">
+                                <div class="form-group">
+                                    <label for="customerName">
+                                        <span class="label-icon">👤</span>
+                                        Customer Name
+                                    </label>
+                                    <input type="text" id="customerName" required placeholder="Name" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="customerPhone">
+                                        <span class="label-icon">📱</span>
+                                        Phone Number
+                                    </label>
+                                    <input type="tel" id="customerPhone" required placeholder="Phone" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="customerEmail">
+                                        <span class="label-icon">📧</span>
+                                        Email
+                                    </label>
+                                    <input type="email" id="customerEmail" placeholder="Email" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="customerLocation">
+                                        <span class="label-icon">📍</span>
+                                        Location
+                                    </label>
+                                    <input type="text" id="customerLocation" placeholder="Location" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                                </div>
+
+                                <button type="submit" class="btn-add-customer">
+                                    <span>👤</span> Add Customer
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Customers Table -->
+                    <div class="customers-table-section">
+                        <div class="table-header">
+                            <div class="table-title">
+                                <span class="table-icon">👥</span>
+                                <h3>Customer List</h3>
+                            </div>
+                            <div class="search-container">
+                                <input type="text" id="customerSearch" placeholder="Search customers..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                            </div>
+                            <button class="btn-refresh" id="refreshCustomersBtn">
+                                <span>🔄</span> Refresh
+                            </button>
+                        </div>
+
+                        <div class="table-wrapper">
+                            <table class="customers-table">
+                                <thead>
+                                    <tr>
+                                        <th>
+                                            <span class="th-icon">👤</span> Name
+                                        </th>
+                                        <th>
+                                            <span class="th-icon">📱</span> Phone
+                                        </th>
+                                        <th>
+                                            <span class="th-icon">📍</span> Location
+                                        </th>
+                                        <th>
+                                            <span class="th-icon">💰</span> Balance
+                                        </th>
+                                        <th>
+                                            <span class="th-icon">⚙️</span> Actions
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody id="customersTableBody">
+                                    <!-- Customers will be rendered here -->
+                                </tbody>
+                            </table>
+                            <div id="emptyCustomersState" class="empty-state">
+                                <div class="empty-icon">👥</div>
+                                <h3>No customers yet</h3>
+                                <p>Click "Add Customer" to create your first customer</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Suppliers Tab -->
+            <div class="tab-content" id="suppliers-content">
+                <div class="customers-container">
+                    <!-- Add Supplier Form -->
+                    <div class="add-customer-section">
+                        <div class="form-card">
+                            <div class="form-card-header">
+                                <span class="form-icon">🏭</span>
+                                <h3>Add New Supplier</h3>
+                            </div>
+                            <form id="supplierForm">
+                                <div class="form-group">
+                                    <label for="supplierName">
+                                        <span class="label-icon">🏭</span>
+                                        Supplier Name
+                                    </label>
+                                    <input type="text" id="supplierName" required placeholder="Supplier Name" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="supplierPhone">
+                                        <span class="label-icon">📱</span>
+                                        Phone Number
+                                    </label>
+                                    <input type="tel" id="supplierPhone" required placeholder="Phone" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="supplierEmail">
+                                        <span class="label-icon">📧</span>
+                                        Email
+                                    </label>
+                                    <input type="email" id="supplierEmail" placeholder="Email" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="supplierLocation">
+                                        <span class="label-icon">📍</span>
+                                        Location
+                                    </label>
+                                    <input type="text" id="supplierLocation" placeholder="Location" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="supplierBalance">
+                                        <span class="label-icon">📊</span>
+                                        Initial Balance (BDT)
+                                    </label>
+                                    <input type="number" id="supplierBalance" min="0" step="0.01" value="0" placeholder="0" autocomplete="off">
+                                </div>
+
+                                <button type="submit" class="btn-add-customer">
+                                    <span>🏭</span> Add Supplier
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Suppliers Table -->
+                    <div class="customers-table-section">
+                        <div class="table-header">
+                            <div class="table-title">
+                                <span class="table-icon">🏭</span>
+                                <h3>Supplier List</h3>
+                            </div>
+                            <div class="search-container">
+                                <input type="text" id="supplierSearch" placeholder="Search suppliers..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                            </div>
+                            <button class="btn-refresh" id="refreshSuppliersBtn">
+                                <span>🔄</span> Refresh
+                            </button>
+                        </div>
+
+                        <div class="table-wrapper">
+                            <table class="customers-table">
+                                <thead>
+                                    <tr>
+                                        <th>
+                                            <span class="th-icon">🏭</span> Name
+                                        </th>
+                                        <th>
+                                            <span class="th-icon">📱</span> Phone
+                                        </th>
+                                        <th>
+                                            <span class="th-icon">📍</span> Location
+                                        </th>
+                                        <th>
+                                            <span class="th-icon">💰</span> Balance
+                                        </th>
+                                        <th>
+                                            <span class="th-icon">⚙️</span> Actions
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody id="suppliersTableBody">
+                                    <!-- Suppliers will be rendered here -->
+                                </tbody>
+                            </table>
+                            <div id="emptySuppliersState" class="empty-state">
+                                <div class="empty-icon">🏭</div>
+                                <h3>No suppliers yet</h3>
+                                <p>Click "Add Supplier" to create your first supplier</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Customer Details Tab -->
+            <div class="tab-content" id="customer-details-content">
+                <div class="customer-details-wrapper">
+                    <!-- Back Button -->
+                    <div class="details-top-bar">
+                        <button class="back-to-customers-btn" onclick="app.showTab('customers')">
+                            <span>←</span> Back to Customers
+                        </button>
+                    </div>
+
+                    <!-- Customer Header -->
+                    <div class="customer-details-header">
+                        <h1>Customer Transaction Details</h1>
+                        <p>View all transactions and due balance for the selected customer</p>
+                    </div>
+
+                    <!-- Customer Info Card -->
+                    <div class="customer-details-container">
+                        <div class="customer-info-card">
+                            <div class="customer-info-row">
+                                <span class="customer-info-label">Customer Name</span>
+                                <span class="customer-info-value" id="detailsCustomerName">-</span>
+                            </div>
+                            <div class="customer-info-row">
+                                <span class="customer-info-label">Phone</span>
+                                <span class="customer-info-value" id="detailsCustomerPhone">-</span>
+                            </div>
+                            <div class="customer-info-row">
+                                <span class="customer-info-label">Email</span>
+                                <span class="customer-info-value" id="detailsCustomerEmail">-</span>
+                            </div>
+                            <div class="customer-info-row">
+                                <span class="customer-info-label">Location</span>
+                                <span class="customer-info-value" id="detailsCustomerLocation">-</span>
+                            </div>
+                        </div>
+
+                        <!-- Summary Stats -->
+                        <div class="summary-stats">
+                            <div class="summary-stat-card">
+                                <div class="summary-stat-label">Current Due Balance</div>
+                                <div class="summary-stat-value" id="detailsDueBalance">৳ 0</div>
+                            </div>
+                            <div class="summary-stat-card">
+                                <div class="summary-stat-label">Total Purchases</div>
+                                <div class="summary-stat-value" id="detailsTotalPurchases">৳ 0</div>
+                            </div>
+                            <div class="summary-stat-card">
+                                <div class="summary-stat-label">Total Payments</div>
+                                <div class="summary-stat-value" id="detailsTotalPayments">৳ 0</div>
+                            </div>
+                        </div>
+
+                        <!-- Add Transaction -->
+                        <div class="add-transaction-section">
+                            <div class="section-header-dark">
+                                <span>⚙️</span> Add New Transaction
+                            </div>
+                            <form id="detailsTransactionForm" class="transaction-form">
+                                <div class="form-field">
+                                    <label for="detailsTransactionDate">Date</label>
+                                    <input type="date" id="detailsTransactionDate" required>
+                                </div>
+                                <div class="form-field">
+                                    <label for="detailsTransactionProduct">Product</label>
+                                    <input type="text" id="detailsTransactionProduct" list="customerProductOptions" placeholder="Type to search product..." required>
+                                    <input type="hidden" id="detailsSelectedProductId">
+                                    <datalist id="customerProductOptions">
+                                        <!-- Options will be populated by JavaScript -->
+                                    </datalist>
+                                </div>
+                                <div class="form-field">
+                                    <label for="detailsTransactionQuantity">Quantity</label>
+                                    <input type="number" id="detailsTransactionQuantity" min="1" value="" required>
+                                </div>
+                                <button type="button" class="btn-add-to-cart" onclick="app.handleDetailsTransactionSubmitTemp()">Add to Cart</button>
+                            </form>
+                            
+                            <!-- Shopping Cart Display -->
+                            <div class="cart-section">
+                                <div class="section-header-dark">
+                                    <span>🛒</span> Shopping Cart
+                                    <span class="cart-total" id="totalAmountDisplay">৳ 0</span>
+                                </div>
+                                <div id="cartItemsContainer" class="cart-items-container">
+                                    <p class="empty-cart-message">No items in cart</p>
+                                </div>
+                                
+                                <!-- Final Payment and Submit -->
+                                <div class="cart-payment-section">
+                                    <div class="form-field">
+                                        <label>Total Amount</label>
+                                        <div class="total-amount-display" id="finalTotalAmountDisplay">৳ 0</div>
+                                    </div>
+                                    <div class="form-field">
+                                        <label for="finalTransactionPayment">Final Payment</label>
+                                        <input type="number" id="finalTransactionPayment" min="0" value="0" step="0.01">
+                                    </div>
+                                    <button type="button" class="btn-process-transaction" onclick="app.processFinalTransaction()">Process Transaction</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Partial Payment Section -->
+                        <div class="partial-payment-section">
+                            <div class="section-header-dark">
+                                <span>💰</span> Record Partial Payment
+                            </div>
+                            <div class="payment-form">
+                                <div class="form-field">
+                                    <label for="partialPaymentDate">Date</label>
+                                    <input type="date" id="partialPaymentDate" required>
+                                </div>
+                                <div class="form-field">
+                                    <label for="partialPaymentAmount">Amount</label>
+                                    <input type="number" id="partialPaymentAmount" min="0" step="0.01" placeholder="Enter payment amount">
+                                </div>
+                                <div class="form-field">
+                                    <label for="partialPaymentComment">Comment</label>
+                                    <input type="text" id="partialPaymentComment" placeholder="Enter comment (optional)">
+                                </div>
+                                <button type="button" class="btn-record-payment" onclick="app.recordPartialPayment()">Record Payment</button>
+                            </div>
+                        </div>
+
+                        <!-- Transaction History -->
+                        <div class="transaction-history-section">
+                            <div class="history-header">
+                                <h3>
+                                    <span>📋</span> Transaction History
+                                </h3>
+                                <button class="btn-refresh-history" onclick="app.loadCustomerTransactions()">
+                                    <span>🔄</span> Refresh
+                                </button>
+                            </div>
+                            <div style="overflow-x: auto;">
+                                <table class="transaction-table">
+                                    <thead>
+                                        <tr>
+                                            <th>📅 Date</th>
+                                            <th>📦 Product</th>
+                                            <th>📊 Quantity</th>
+                                            <th>💰 Unit Price</th>
+                                            <th>💵 Total</th>
+                                            <th>💳 Payment</th>
+                                            <th>📌 Due Amount</th>
+                                            <th>⚙️ Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="detailsTransactionBody">
+                                        <!-- Transactions will be rendered here -->
+                                    </tbody>
+                                </table>
+                                <div id="emptyDetailsTransactions" class="empty-transactions" style="display: none;">
+                                    <div class="empty-transactions-icon">📋</div>
+                                    <h3>No transactions yet</h3>
+                                    <p>Add a new transaction to get started</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Supplier Details Tab -->
+            <div class="tab-content" id="supplier-details-content">
+                <div class="customer-details-wrapper">
+                    <!-- Back Button -->
+                    <div class="details-top-bar">
+                        <button class="back-to-customers-btn" onclick="app.showTab('suppliers')">
+                            <span>←</span> Back to Suppliers
+                        </button>
+                    </div>
+
+                    <!-- Supplier Header -->
+                    <div class="customer-details-header">
+                        <h1>Supplier Transaction Details</h1>
+                        <p>View all transactions and due balance for the selected supplier</p>
+                    </div>
+
+                    <!-- Supplier Info Card -->
+                    <div class="customer-details-container">
+                        <div class="customer-info-card">
+                            <div class="customer-info-row">
+                                <span class="customer-info-label">Supplier Name</span>
+                                <span class="customer-info-value" id="supplierDetailsName">-</span>
+                            </div>
+                            <div class="customer-info-row">
+                                <span class="customer-info-label">Phone</span>
+                                <span class="customer-info-value" id="supplierDetailsPhone">-</span>
+                            </div>
+                            <div class="customer-info-row">
+                                <span class="customer-info-label">Email</span>
+                                <span class="customer-info-value" id="supplierDetailsEmail">-</span>
+                            </div>
+                            <div class="customer-info-row">
+                                <span class="customer-info-label">Location</span>
+                                <span class="customer-info-value" id="supplierDetailsLocation">-</span>
+                            </div>
+                        </div>
+
+                        <!-- Summary Stats -->
+                        <div class="summary-stats">
+                            <div class="summary-stat-card">
+                                <div class="summary-stat-label">Current Due Balance</div>
+                                <div class="summary-stat-value" id="supplierDetailsDueBalance">৳ 0</div>
+                            </div>
+                            <div class="summary-stat-card">
+                                <div class="summary-stat-label">Total Purchases</div>
+                                <div class="summary-stat-value" id="supplierDetailsTotalPurchases">৳ 0</div>
+                            </div>
+                            <div class="summary-stat-card">
+                                <div class="summary-stat-label">Total Payments</div>
+                                <div class="summary-stat-value" id="supplierDetailsTotalPayments">৳ 0</div>
+                            </div>
+                        </div>
+
+                        <!-- Add Transaction -->
+                        <div class="add-transaction-section">
+                            <div class="section-header-dark">
+                                <span>⚙️</span> Add New Transaction
+                            </div>
+                            <form id="supplierTransactionForm" class="transaction-form">
+                                <div class="form-field">
+                                    <label for="supplierTransactionDate">Date</label>
+                                    <input type="date" id="supplierTransactionDate" required>
+                                </div>
+                                <div class="form-field">
+                                    <label for="supplierTransactionProduct">Product</label>
+                                    <input type="text" id="supplierTransactionProduct" list="productOptions" placeholder="Type to search product..." required>
+                                    <input type="hidden" id="supplierSelectedProductId">
+                                    <datalist id="productOptions">
+                                        <!-- Options will be populated by JavaScript -->
+                                    </datalist>
+                                </div>
+                                <div class="form-field">
+                                    <label for="supplierTransactionQuantity">Quantity</label>
+                                    <input type="number" id="supplierTransactionQuantity" min="1" value="" required>
+                                </div>
+                                <button type="button" class="btn-add-to-cart" onclick="app.handleSupplierTransactionSubmitTemp()">Add to Cart</button>
+                            </form>
+                            
+                            <!-- Shopping Cart Display -->
+                            <div class="cart-section">
+                                <div class="section-header-dark">
+                                    <span>🛒</span> Shopping Cart
+                                    <span class="cart-total" id="supplierTotalAmountDisplay">৳ 0</span>
+                                </div>
+                                <div id="supplierCartItemsContainer" class="cart-items-container">
+                                    <p class="empty-cart-message">No items in cart</p>
+                                </div>
+                                
+                                <!-- Final Payment and Submit -->
+                                <div class="cart-payment-section">
+                                    <div class="form-field">
+                                        <label>Total Amount</label>
+                                        <div class="total-amount-display" id="finalSupplierTotalAmountDisplay">৳ 0</div>
+                                    </div>
+                                    <div class="form-field">
+                                        <label for="finalSupplierTransactionPayment">Final Payment</label>
+                                        <input type="number" id="finalSupplierTransactionPayment" min="0" value="0" step="0.01">
+                                    </div>
+                                    <button type="button" class="btn-process-transaction" onclick="app.processSupplierFinalTransaction()">Process Transaction</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Partial Payment Section -->
+                        <div class="partial-payment-section">
+                            <div class="section-header-dark">
+                                <span>💰</span> Record Partial Payment
+                            </div>
+                            <div class="payment-form">
+                                <div class="form-field">
+                                    <label for="supplierPartialPaymentDate">Date</label>
+                                    <input type="date" id="supplierPartialPaymentDate" required>
+                                </div>
+                                <div class="form-field">
+                                    <label for="supplierPartialPaymentAmount">Amount</label>
+                                    <input type="number" id="supplierPartialPaymentAmount" min="0" step="0.01" placeholder="Enter payment amount">
+                                </div>
+                                <div class="form-field">
+                                    <label for="supplierPartialPaymentComment">Comment</label>
+                                    <input type="text" id="supplierPartialPaymentComment" placeholder="Enter comment (optional)">
+                                </div>
+                                <button type="button" class="btn-record-payment" onclick="app.recordSupplierPartialPayment()">Record Payment</button>
+                            </div>
+                        </div>
+
+                        <!-- Transaction History -->
+                        <div class="transaction-history-section">
+                            <div class="history-header">
+                                <h3>
+                                    <span>📋</span> Transaction History
+                                </h3>
+                                <button class="btn-refresh-history" onclick="app.loadSupplierTransactions()">
+                                    <span>🔄</span> Refresh
+                                </button>
+                            </div>
+                            <div style="overflow-x: auto;">
+                                <table class="transaction-table">
+                                    <thead>
+                                        <tr>
+                                            <th>📅 Date</th>
+                                            <th>📦 Product</th>
+                                            <th>📊 Quantity</th>
+                                            <th>💰 Unit Price</th>
+                                            <th>💵 Total</th>
+                                            <th>💳 Payment</th>
+                                            <th>📌 Due Amount</th>
+                                            <th>⚙️ Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="supplierTransactionBody">
+                                        <!-- Transactions will be rendered here -->
+                                    </tbody>
+                                </table>
+                                <div id="emptySupplierTransactions" class="empty-transactions" style="display: none;">
+                                    <div class="empty-transactions-icon">📋</div>
+                                    <h3>No transactions yet</h3>
+                                    <p>Add a new transaction to get started</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Administration Tab -->
+            <div class="tab-content" id="administration-content">
+                <div class="customers-container">
+                    <!-- Add New Product Section -->
+                    <div class="add-customer-section">
+                        <div class="form-card">
+                            <div class="form-card-header">
+                                <span class="form-icon">➕</span>
+                                <h3>Add New Product</h3>
+                            </div>
+                            <form id="productForm">
+                                <div class="form-group">
+                                    <label for="productName">
+                                        <span class="label-icon">📝</span>
+                                        Product Name (Bengali)
+                                    </label>
+                                    <input type="text" id="productName" required placeholder="পণ্যের নাম" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="productPrice">
+                                        <span class="label-icon">💰</span>
+                                        Price (BDT)
+                                    </label>
+                                    <input type="number" id="productPrice" required min="0" step="0.01" placeholder="মূল্য" autocomplete="off">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="productQuantity">
+                                        <span class="label-icon">📦</span>
+                                        Quantity
+                                    </label>
+                                    <input type="number" id="productQuantity" required min="0" placeholder="পরিমাণ" autocomplete="off">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="productCategory">
+                                        <span class="label-icon">🏷️</span>
+                                        Category
+                                    </label>
+                                    <select id="productCategory" required autocomplete="off">
+                                        <option value="">Select Category</option>
+                                        <option value="পাল্লা">পাল্লা</option>
+                                        <option value="চৌকাঠ">চৌকাঠ</option>
+                                    </select>
+                                </div>
+
+                                <button type="submit" class="btn-add-product">
+                                    <span>➕</span> Add Product
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Product Edit Section -->
+                    <div class="add-customer-section">
+                        <div class="form-card">
+                            <div class="form-card-header">
+                                <span class="form-icon">✏️</span>
+                                <h3>Edit / Delete Product</h3>
+                            </div>
+                            <form id="adminProductForm">
+                                <div class="form-group">
+                                    <label for="adminProductSelect">
+                                        <span class="label-icon">📦</span>
+                                        Select Product
+                                    </label>
+                                    <select id="adminProductSelect" required onchange="app.loadProductForEdit(this.value)">
+                                        <option value="">-- Select a Product --</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="adminCurrentQuantity">
+                                        <span class="label-icon">📊</span>
+                                        Current Quantity
+                                    </label>
+                                    <input type="text" id="adminCurrentQuantity" readonly placeholder="Select a product first" style="background: var(--surface); font-weight: 600; color: var(--primary-color);">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="adminProductName">
+                                        <span class="label-icon">📝</span>
+                                        Product Name (Bengali)
+                                    </label>
+                                    <input type="text" id="adminProductName" required placeholder="পণ্যের নাম" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="adminProductPrice">
+                                        <span class="label-icon">💰</span>
+                                        Price (BDT)
+                                    </label>
+                                    <input type="number" id="adminProductPrice" required min="0" step="0.01" placeholder="মূল্য" autocomplete="off">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="adminProductQuantity">
+                                        <span class="label-icon">📦</span>
+                                        New Quantity
+                                    </label>
+                                    <input type="number" id="adminProductQuantity" required min="0" placeholder="পরিমাণ" autocomplete="off">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="adminProductCategory">
+                                        <span class="label-icon">🏷️</span>
+                                        Category
+                                    </label>
+                                    <select id="adminProductCategory" required autocomplete="off">
+                                        <option value="">Select Category</option>
+                                        <option value="পাল্লা">পাল্লা</option>
+                                        <option value="চৌকাঠ">চৌকাঠ</option>
+                                    </select>
+                                </div>
+
+                                <div class="admin-product-actions">
+                                    <button type="submit" class="btn-add-product">
+                                        <span>💾</span> Save Changes
+                                    </button>
+                                    <button type="button" class="btn-admin btn-danger" onclick="app.deleteSelectedProduct()">
+                                        <span>🗑️</span> Delete Product
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Administration Section -->
+                    <div class="add-customer-section">
+                        <div class="form-card">
+                            <div class="form-card-header">
+                                <span class="form-icon">⚙️</span>
+                                <h3>Administration Settings</h3>
+                            </div>
+                            <div class="admin-section">
+                                <h4>Data Management</h4>
+                                <p class="admin-description">Manage your application data and settings.</p>
+                                
+                                <div class="admin-actions">
+                                    <button class="btn-admin" onclick="app.exportAllData()">
+                                        <span>📤</span> Export All Data
+                                    </button>
+                                    <button class="btn-admin" onclick="app.importAllData()">
+                                        <span>📥</span> Import Data
+                                    </button>
+                                    <button class="btn-admin btn-danger" onclick="app.clearAllData()">
+                                        <span>🗑️</span> Clear All Data
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="admin-section">
+                                <h4>Application Info</h4>
+                                <div class="admin-info">
+                                    <p><strong>Version:</strong> 1.0.0</p>
+                                    <p><strong>Developer:</strong> Perfect Wood Team</p>
+                                    <p><strong>Contact:</strong> perfectwoodp@gmail.com</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reports Tab -->
+            <div class="tab-content" id="reports-content">
+                <div class="reports-wrapper">
+                    <!-- Month Selector for Reports -->
+                    <div class="reports-header">
+                        <div class="reports-title">
+                            <span class="reports-icon">📊</span>
+                            <h2>Monthly Reports</h2>
+                        </div>
+                        <div class="month-selector">
+                            <label for="reportMonth">Select Month:</label>
+                            <input type="month" id="reportMonth" onchange="app.generateAllReports()">
+                        </div>
+                    </div>
+
+                    <!-- Summary Cards -->
+                    <div class="reports-summary">
+                        <div class="summary-card sales-card">
+                            <div class="summary-icon">📈</div>
+                            <div class="summary-content">
+                                <span class="summary-label">Total Sales</span>
+                                <span class="summary-value" id="reportTotalSales">৳ 0</span>
+                            </div>
+                        </div>
+                        <div class="summary-card purchase-card">
+                            <div class="summary-icon">📉</div>
+                            <div class="summary-content">
+                                <span class="summary-label">Total Purchases</span>
+                                <span class="summary-value" id="reportTotalPurchases">৳ 0</span>
+                            </div>
+                        </div>
+                        <div class="summary-card profit-card" id="reportProfitCard">
+                            <div class="summary-icon">💰</div>
+                            <div class="summary-content">
+                                <span class="summary-label">Profit/Loss</span>
+                                <span class="summary-value" id="reportProfitLoss">৳ 0</span>
+                            </div>
+                        </div>
+                        <div class="summary-card payments-card">
+                            <div class="summary-icon">💵</div>
+                            <div class="summary-content">
+                                <span class="summary-label">Payments Received</span>
+                                <span class="summary-value" id="reportPayments">৳ 0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Detailed Reports Grid -->
+                    <div class="reports-grid">
+                        <!-- Sales Details -->
+                        <div class="report-card">
+                            <div class="report-card-header">
+                                <span class="report-card-icon">📋</span>
+                                <h3>Sales Details</h3>
+                            </div>
+                            <div class="report-card-body" id="salesReportResult">
+                            </div>
+                        </div>
+
+                        <!-- Purchase Details -->
+                        <div class="report-card">
+                            <div class="report-card-header">
+                                <span class="report-card-icon">🛒</span>
+                                <h3>Purchase Details</h3>
+                            </div>
+                            <div class="report-card-body" id="purchaseReportResult">
+                            </div>
+                        </div>
+
+                        <!-- Stock Status -->
+                        <div class="report-card full-width">
+                            <div class="report-card-header">
+                                <span class="report-card-icon">📦</span>
+                                <h3>Stock Status</h3>
+                            </div>
+                            <div class="report-card-body" id="stockReportResult">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Overlay for mobile menu -->
+    <div class="overlay" id="overlay"></div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
